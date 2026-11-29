@@ -5,8 +5,8 @@ dotenv.config();
 
 // Creates connection to the database
 const connection = {
-    host: 'localhost',
-    port: 5432,
+    host: process.env.POSTGRES_HOST || 'localhost',
+    port: process.env.POSTGRES_PORT || 5432,
     database: process.env.POSTGRES_DATABASE,
     user: process.env.POSTGRES_USER,
     password: process.env.POSTGRES_PASSWORD
@@ -173,7 +173,7 @@ const getPages = (table, currentPage, params) => {
     let prevPage = parseInt(currentPage) - 1
     let nextPage = parseInt(currentPage) + 1
 
-    let url = `"http://localhost:3000/${table}`
+    let url = `"/api/${table}`
     let previous = `${url}?page=${prevPage}`
     let next = `${url}?page=${nextPage}`
 

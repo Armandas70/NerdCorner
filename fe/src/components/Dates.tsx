@@ -1,4 +1,4 @@
-import { DatePicker, Label, DateField, Calendar } from "@heroui/react";
+import { DatePicker, DateField, Calendar } from "@heroui/react";
 import { getLocalTimeZone, type DateValue } from "@internationalized/date";
 
 interface DatesProps {

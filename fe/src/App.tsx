@@ -3,7 +3,7 @@ import HomePage from './pages/HomePage'
 import GamePage from './pages/GamePage'
 import PostPage from './pages/PostPage'
 
-export const api = import.meta.env.VITE_API_URL;
+export const api = import.meta.env.VITE_API_URL || '/api';
 
 function App() {
   return (

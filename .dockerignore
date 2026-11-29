@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+
+**/node_modules
+**/dist
+**/build
+
+**/.env
+**/.env.*
+!**/.env.example
+
+npm-debug.log
+README.md

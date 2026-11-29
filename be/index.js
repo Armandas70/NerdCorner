@@ -8,9 +8,11 @@ import {commentsRouter} from "./src/routes/comments.js";
 import {authenticationRouter} from "./src/routes/authentication.js";
 import bodyParser from 'body-parser';
 import cookieParser from "cookie-parser";
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 // BE and FE Ports
-const PORT_BE = 3000;
+const PORT_BE = process.env.PORT || 3000;
 const PORT_FE = 5173
 
 // CORS Setup
@@ -35,6 +37,10 @@ const corsOptions = {
   allowedHeaders: ['Content-Type', 'Authorization']
 };
 
+// Path to FE configuration
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const frontendPath = path.resolve(__dirname, '../fe/dist');
 
 // APP Configuration
 const app = express();
@@ -44,16 +50,22 @@ db.connect();
 app.use(bodyParser.urlencoded({ extended: true}));
 app.use(cookieParser());
 
-app.use("/users", usersRouter);
-app.use("/games", gamesRouter);
-app.use("/posts", postsRouter);
-app.use("/comments", commentsRouter);
-app.use("/auth", authenticationRouter);
+app.use("/api/users", usersRouter);
+app.use("/api/games", gamesRouter);
+app.use("/api/posts", postsRouter);
+app.use("/api/comments", commentsRouter);
+app.use("/api/auth", authenticationRouter);
+
+app.use(express.static(frontendPath));
 
 app.get("/", (req, res) => {
   res.send("Welcome to NerdCorner!");
 });
 
-app.listen(PORT_BE, () => {
+app.get(/.*/, (req, res) => {
+    res.sendFile(path.join(frontendPath, 'index.html'));
+});
+
+app.listen(PORT_BE, '0.0.0.0', () => {
   console.log(`Server is running on http://localhost:${PORT_BE}`);
 });
