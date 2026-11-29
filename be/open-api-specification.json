@@ -7,8 +7,12 @@
   },
   "servers": [
     {
-      "url": "http://localhost:3000",
+      "url": "http://localhost:3000/api",
       "description": "Local development server"
+    },
+    {
+      "url": "https://nerdcorner-app.livelysky-6e67ff93.polandcentral.azurecontainerapps.io/api",
+      "description": "Production server"
     }
   ],
   "tags": [
