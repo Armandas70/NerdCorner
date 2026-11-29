@@ -9,7 +9,11 @@ const connection = {
     port: process.env.POSTGRES_PORT || 5432,
     database: process.env.POSTGRES_DATABASE,
     user: process.env.POSTGRES_USER,
-    password: process.env.POSTGRES_PASSWORD
+    password: process.env.POSTGRES_PASSWORD,
+
+    ssl: process.env.NODE_ENV === 'production'
+    ? { rejectUnauthorized: false }
+    : false
 };
 export const db = pgp()(connection);
 

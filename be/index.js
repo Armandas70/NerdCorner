@@ -19,14 +19,15 @@ const PORT_FE = 5173
 const allowedOrigins = [
   `http://localhost:${PORT_BE}`,
   `http://localhost:${PORT_FE}`,
+  'https://nerdcorner-app.livelysky-6e67ff93.polandcentral.azurecontainerapps.io',
 ];
 
 const corsOptions = {
   origin: function (origin, callback) {
-    // Allow requests with no origin (mobile apps, etc.)
+    // Allow requests with no origin
     if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.indexOf(origin) !== -1) {
+
+    if (allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));
